@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0f">
 <title>Insulinde · 个人摄影作品集</title>
 
@@ -100,19 +100,35 @@
   .contact-value { color: var(--text-main); letter-spacing: 0.5px; cursor: pointer; padding: 4px 10px; border-radius: 4px; background: rgba(255, 255, 255, 0.05); text-decoration: none; font-size: 13px; transition: background 0.3s ease; }
   .contact-value:hover { background: rgba(255, 255, 255, 0.12); }
   @media (max-width: 900px) {
-    header { padding: 16px 20px; flex-direction: column; gap: 12px; }
-    .nav-wrapper { width: 100%; justify-content: space-between; gap: 12px; overflow-x: auto; }
-    nav { gap: 14px; flex-shrink: 0; }
-    .nav-btn, .about-trigger { font-size: 13px; }
-    #hero-name { font-size: 28px; letter-spacing: 6px; }
-    #hero-tagline { font-size: 12px; letter-spacing: 2px; }
-    #hero-avatar { width: 120px; height: 120px; }
-    #grid-view { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); padding: 108px 20px 40px; gap: 12px; min-height: auto; }
-    .category-card { min-height: 200px; }
-    .card-info { bottom: 14px; left: 16px; }
-    .card-title { font-size: 16px; }
-    .photo-slide img { max-width: 85vw; max-height: 55vh; }
-    .gallery-controls { padding: 0 20px; bottom: 24px; }
+    header { padding: 12px 16px; flex-direction: column; gap: 8px; }
+    .nav-wrapper { width: 100%; justify-content: flex-start; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    nav { gap: 16px; flex-shrink: 0; }
+    .nav-btn, .about-trigger { font-size: 14px; white-space: nowrap; padding: 8px 12px; }
+    #hero-name { font-size: 40px; letter-spacing: 10px; }
+    #hero-cn { font-size: 18px; letter-spacing: 16px; }
+    #hero-tagline { font-size: 13px; letter-spacing: 2px; padding: 0 24px; line-height: 2; }
+    #hero-avatar { width: 130px; height: 130px; }
+    #grid-view { grid-template-columns: 1fr; padding: 120px 20px 40px; gap: 16px; min-height: auto; }
+    .category-card { min-height: 240px; }
+    .card-photo { height: 200px; }
+    .card-info { padding: 12px 16px; }
+    .card-title { font-size: 24px; letter-spacing: 6px; }
+    .card-subtitle { font-size: 11px; letter-spacing: 2px; }
+    /* 手机端：中间照片占满屏宽，左右预览隐藏 */
+    .stage-container { height: 60vh; }
+    .stage-track { gap: 0; padding: 0 7.5vw; }
+    .stage-slot { width: 85vw; height: 56vh; }
+    .stage-photo.side { opacity: 0; pointer-events: none; }
+    .stage-photo.side:hover { opacity: 0; }
+    .stage-caption { font-size: 13px; padding: 0 20px; }
+    .gallery-controls { padding: 0 16px; bottom: 20px; gap: 12px; }
+    .nav-arrow { width: 44px; height: 44px; font-size: 20px; }
+    .slide-counter { font-size: 13px; }
+    /* 关于弹窗手机版 */
+    .about-modal { padding: 32px 24px; }
+    .about-name { font-size: 32px; letter-spacing: 8px; }
+    .about-text { font-size: 15px; line-height: 2; }
+    .contact-item { flex-direction: column; align-items: flex-start; gap: 6px; }
   }
 </style>
 </head>
@@ -191,6 +207,7 @@
   // 优先顺序按用户指定：向阳/银杏/振翅、白鹭横江/城市天际线/垂钓岳阳楼/浪与树、梨子/方框内/残荷倒影/吹糖人、笼中鸟/问道/一瓶宝矿力
   var photoData = {
     flora: [
+      { url: '动植物/向阳.jpg', title: '向阳', exif: '' },
       { url: '动植物/凝视.jpg', title: '凝视', exif: '' },
       { url: '动植物/午休.JPG', title: '午休', exif: '' },
       { url: '动植物/困.JPG', title: '困', exif: '' },
