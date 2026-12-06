@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d0d0f">
+<title>Insulinde · 个人摄影作品集</title>
+
+<!-- SEO 基础标签 -->
+<meta name="description" content="使用 M43 SYSTEM / LUMIX 相机的摄影师 Insulinde 的个人摄影作品集。收录动植物、风光、人文与黑白、静物与建筑四个切面的摄影作品。">
+<meta name="keywords" content="Insulinde, 摄影, 风光摄影, 人文摄影, 动植物摄影, 静物, LUMIX, M43, 个人作品集">
+<meta name="author" content="Insulinde">
+
+<!-- Open Graph（微信 / Facebook / LinkedIn 分享预览） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Insulinde · 个人摄影作品集">
+<meta property="og:description" content="使用 M43 SYSTEM / LUMIX 相机的摄影师 Insulinde，正在浅尝辄止地探寻摄影的一切。">
+<meta property="og:image" content="自然风光/白鹭横江.jpg">
+<meta property="og:locale" content="zh_CN">
+
+<!-- Twitter Card（Twitter 分享预览） -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Insulinde · 个人摄影作品集">
+<meta name="twitter:description" content="使用 M43 SYSTEM / LUMIX 相机的摄影师 Insulinde，正在浅尝辄止地探寻摄影的一切。">
+<meta name="twitter:image" content="自然风光/白鹭横江.jpg">
+
+<!-- 移动端 Web App 全屏体验 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  :root { --bg-color: #0d0d0f; --text-main: #f5f5f7; --text-muted: #86868b; --accent: #ffffff; --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { background-color: var(--bg-color); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; overflow-x: hidden; overflow-y: auto; }
+  body.no-scroll { overflow: hidden; }
+  header { position: fixed; top: 0; left: 0; width: 100%; padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(to bottom, rgba(13,13,15,0.92), transparent); }
+  .logo { font-size: 16px; font-weight: 500; letter-spacing: 3px; cursor: pointer; text-transform: uppercase; }
+  .nav-wrapper { display: flex; align-items: center; gap: 32px; }
+  nav { display: flex; gap: 26px; }
+  .nav-btn { background: none; border: none; color: var(--text-muted); font-size: 14px; letter-spacing: 1.5px; cursor: pointer; transition: color 0.3s ease; position: relative; padding-bottom: 4px; }
+  .nav-btn:hover, .nav-btn.active { color: var(--accent); }
+  .nav-btn.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background-color: var(--accent); }
+  .about-trigger { background: none; border: none; color: rgba(255, 255, 255, 0.8); font-size: 14px; letter-spacing: 1.5px; cursor: pointer; padding-bottom: 4px; padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, 0.2); transition: color 0.3s ease; }
+  .about-trigger:hover { color: rgba(255, 255, 255, 1); }
+
+  /* Hero 全屏首屏 */
+  #hero-section { height: 100vh; width: 100vw; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55); }
+  #hero-overlay { position: relative; z-index: 2; text-align: center; padding: 0 24px; animation: heroFadeIn 1.6s var(--transition-smooth) both; }
+  @keyframes heroFadeIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  #hero-avatar { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; margin: 0 auto 22px auto; display: block; box-shadow: 0 8px 32px rgba(0,0,0,0.5); border: 3px solid rgba(255,255,255,0.25); position: relative; background-image: url('avatar.jpg'); background-size: 155% auto; background-position: center 48%; }
+  #hero-name { font-size: 42px; font-weight: 300; letter-spacing: 10px; margin-bottom: 2px; color: rgba(255,255,255,0.95); }
+  #hero-name-cn { font-size: 17px; font-weight: 300; letter-spacing: 14px; text-indent: 14px; margin-top: 2px; color: rgba(255,255,255,0.95); }
+  #hero-tagline { font-size: 14px; letter-spacing: 3px; color: rgba(255,255,255,0.6); font-weight: 300; margin-top: 26px; }
+  #hero-scroll-hint { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 2; font-size: 11px; letter-spacing: 4px; color: rgba(255,255,255,0.55); animation: bounceHint 2.2s ease-in-out infinite; cursor: pointer; }
+  @keyframes bounceHint { 0%,100% { transform: translateX(-50%) translateY(0); opacity: 0.5; } 50% { transform: translateX(-50%) translateY(8px); opacity: 1; } }
+
+  /* 板块展示区（滚动到这里） */
+  #grid-view { min-height: 100vh; width: 100vw; padding: 128px 48px 64px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; align-content: center; transition: opacity 1s var(--transition-smooth), transform 1.2s var(--transition-smooth); }
+  #grid-view.hidden { opacity: 0; transform: scale(1.12); pointer-events: none; }
+  .category-card { position: relative; border-radius: 6px; overflow: hidden; cursor: pointer; background: #18181b; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; }
+  .category-card img { width: 100%; height: 340px; object-fit: cover; display: block; transition: transform 0.9s var(--transition-smooth), filter 0.6s ease; filter: brightness(0.88); }
+  .category-card:hover img { transform: scale(1.06); filter: brightness(1); }
+  .card-info { padding: 22px 24px 26px; }
+  .card-title { font-size: 28px; font-weight: 300; letter-spacing: 8px; margin-bottom: 8px; }
+  .card-subtitle { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 3px; text-transform: uppercase; }
+  #gallery-view { position: fixed; inset: 0; background-color: var(--bg-color); z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.45s ease; touch-action: pan-y; }
+  #gallery-view.active { opacity: 1; pointer-events: auto; }
+  .stage-container { width: 100%; height: 78vh; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .stage-container::-webkit-scrollbar { display: none; }
+  .stage-track { display: flex; align-items: center; gap: 24px; flex: none; }
+  .stage-photo { width: 34vw; height: 66vh; object-fit: contain; border-radius: 3px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); cursor: pointer; flex: none; transition: opacity 0.5s ease; }
+  .stage-photo.side { opacity: 0.3; }
+  .stage-photo.side:hover { opacity: 0.55; }
+  .stage-caption { margin-top: 18px; text-align: center; font-size: 14px; color: var(--text-muted); letter-spacing: 1.5px; min-height: 22px; }
+  .gallery-controls { position: fixed; bottom: 36px; left: 0; width: 100%; padding: 0 48px; display: flex; justify-content: space-between; align-items: center; z-index: 60; }
+  .back-btn { background: none; border: 1px solid rgba(255,255,255,0.25); color: var(--text-main); padding: 8px 20px; border-radius: 20px; font-size: 13px; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease; }
+  .back-btn:hover { background: var(--accent); color: var(--bg-color); }
+  .arrow-group { display: flex; align-items: center; gap: 20px; }
+  .arrow-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.05); color: var(--text-main); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+  .arrow-btn:hover { background: var(--accent); color: var(--bg-color); transform: scale(1.08); }
+  .counter { font-size: 13px; letter-spacing: 2px; color: var(--text-muted); min-width: 60px; text-align: center; }
+  #lightbox-modal { position: fixed; inset: 0; background: rgba(5, 5, 7, 0.96); z-index: 200; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; cursor: zoom-out; }
+  #lightbox-modal.active { opacity: 1; pointer-events: auto; }
+  #lightbox-img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: 2px; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9); transform: scale(0.95); transition: transform 0.4s var(--transition-smooth); }
+  #lightbox-modal.active #lightbox-img { transform: scale(1); }
+  .lightbox-info { margin-top: 16px; font-size: 13px; color: rgba(255, 255, 255, 0.7); letter-spacing: 1.5px; text-align: center; }
+  #about-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(12px); z-index: 180; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; padding: 20px; }
+  #about-modal.active { opacity: 1; pointer-events: auto; }
+  .about-card { background: #16161a; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; max-width: 480px; width: 100%; padding: 40px 36px; position: relative; }
+  .modal-close { position: absolute; top: 20px; right: 24px; background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; }
+  .about-heading { font-size: 20px; font-weight: 400; letter-spacing: 3px; margin-bottom: 16px; }
+  .about-bio { font-size: 15px; line-height: 2.1; color: rgba(255, 255, 255, 0.85); margin-bottom: 28px; font-weight: 300; }
+  .about-bio p { margin: 0 0 10px 0; }
+  .about-bio .bio-divider { width: 32px; height: 1px; background: rgba(255, 255, 255, 0.2); margin: 22px 0 18px 0; }
+  .about-bio .bio-small { font-size: 12px; line-height: 1.9; color: rgba(255, 255, 255, 0.45); letter-spacing: 0.6px; font-style: italic; }
+  .contact-list { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 24px; }
+  .contact-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); }
+  .contact-value { color: var(--text-main); letter-spacing: 0.5px; cursor: pointer; padding: 4px 10px; border-radius: 4px; background: rgba(255, 255, 255, 0.05); text-decoration: none; font-size: 13px; transition: background 0.3s ease; }
+  .contact-value:hover { background: rgba(255, 255, 255, 0.12); }
+  @media (max-width: 900px) {
+    header { padding: 16px 20px; flex-direction: column; gap: 12px; }
+    .nav-wrapper { width: 100%; justify-content: space-between; gap: 12px; overflow-x: auto; }
+    nav { gap: 14px; flex-shrink: 0; }
+    .nav-btn, .about-trigger { font-size: 13px; }
+    #hero-name { font-size: 28px; letter-spacing: 6px; }
+    #hero-tagline { font-size: 12px; letter-spacing: 2px; }
+    #hero-avatar { width: 120px; height: 120px; }
+    #grid-view { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); padding: 108px 20px 40px; gap: 12px; min-height: auto; }
+    .category-card { min-height: 200px; }
+    .card-info { bottom: 14px; left: 16px; }
+    .card-title { font-size: 16px; }
+    .photo-slide img { max-width: 85vw; max-height: 55vh; }
+    .gallery-controls { padding: 0 20px; bottom: 24px; }
+  }
+</style>
+</head>
+<body oncontextmenu="return false;">
+  <header>
+    <div class="logo" onclick="closeGallery()">PORTFOLIO</div>
+    <div class="nav-wrapper">
+      <nav id="top-nav">
+        <button class="nav-btn active" onclick="closeGallery()">全部板块</button>
+        <button class="nav-btn" onclick="openCategory('flora')">动植物</button>
+        <button class="nav-btn" onclick="openCategory('scenery')">风光</button>
+        <button class="nav-btn" onclick="openCategory('human')">人文&黑白</button>
+        <button class="nav-btn" onclick="openCategory('still')">静物&建筑</button>
+      </nav>
+      <button class="about-trigger" onclick="openAbout()">关于我 / 联系方式</button>
+    </div>
+  </header>
+
+  <!-- Hero 首屏 -->
+  <section id="hero-section">
+    <img id="hero-image" src="" alt="代表作品">
+    <div id="hero-overlay">
+      <div id="hero-avatar"></div>
+      <div id="hero-name">DYLAN</div>
+      <div id="hero-name-cn">武 涛</div>
+      <div id="hero-tagline">走过山河，穿过巷弄，为瞬间驻足。</div>
+    </div>
+    <div id="hero-scroll-hint" onclick="document.getElementById('grid-view').scrollIntoView({behavior:'smooth'})">SCROLL ↓</div>
+  </section>
+
+  <main id="grid-view">
+    <div class="category-card" onclick="openCategory('flora')"><img id="cover-flora" alt="动植物"><div class="card-info"><div class="card-title">动植物</div><div class="card-subtitle">Flora & Wildlife</div></div></div>
+    <div class="category-card" onclick="openCategory('scenery')"><img id="cover-scenery" alt="风光"><div class="card-info"><div class="card-title">风光</div><div class="card-subtitle">Landscape & Cityscape</div></div></div>
+    <div class="category-card" onclick="openCategory('human')"><img id="cover-human" alt="人文&黑白"><div class="card-info"><div class="card-title">人文&黑白</div><div class="card-subtitle">Documentary & Monochrome</div></div></div>
+    <div class="category-card" onclick="openCategory('still')"><img id="cover-still" alt="静物&建筑"><div class="card-info"><div class="card-title">静物&建筑</div><div class="card-subtitle">Still Life & Architecture</div></div></div>
+  </main>
+
+  <section id="gallery-view">
+    <div class="stage-container" id="stage-container"><div class="stage-track" id="stage-track"></div></div>
+    <div class="stage-caption" id="stage-caption"></div>
+    <div class="gallery-controls">
+      <button class="back-btn" onclick="closeGallery()">← 返回四大板块</button>
+      <div class="arrow-group">
+        <button class="arrow-btn" onclick="prevSlide()">←</button>
+        <div class="counter" id="slide-counter">1 / 1</div>
+        <button class="arrow-btn" onclick="nextSlide()">→</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="lightbox-modal" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="全屏细节预览">
+    <div class="lightbox-info" id="lightbox-info"></div>
+  </div>
+
+  <div id="about-modal" onclick="if(event.target===this)closeAbout()">
+    <div class="about-card">
+      <button class="modal-close" onclick="closeAbout()">×</button>
+      <h2 class="about-heading">ABOUT</h2>
+      <div class="about-bio">
+        <p>中国摄影师 Dylan（武涛），</p>
+        <p>千禧一代，正在用照片填补心中的世界。</p>
+        <p class="bio-divider"></p>
+        <p class="bio-small">Chinese photographer Dylan, millennial,</p>
+        <p class="bio-small">filling the world in my heart with photographs.</p>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item"><span>微信 / WeChat（点击复制）</span><a class="contact-value" onclick="copyText(this, 'Z1744717183')" href="javascript:void(0)">Z1744717183</a></div>
+        <div class="contact-item"><span>邮箱 / Email</span><a class="contact-value" href="mailto:1744717183@qq.com">1744717183@qq.com</a></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // 自动扫描子文件夹生成的 photoData（2026-12-04 重新扫描）
+  // 优先顺序按用户指定：向阳/银杏/振翅、白鹭横江/城市天际线/垂钓岳阳楼/浪与树、梨子/方框内/残荷倒影/吹糖人、笼中鸟/问道/一瓶宝矿力
+  var photoData = {
+    flora: [
+      { url: '动植物/向阳.jpg', title: '向阳', exif: '' },
+      { url: '动植物/银杏.JPG', title: '银杏', exif: '' },
+      { url: '动植物/振翅.JPG', title: '振翅', exif: '' },
+      { url: '动植物/POSE.jpg', title: 'POSE', exif: '' },
+      { url: '动植物/斑鸠.JPG', title: '斑鸠', exif: '' },
+      { url: '动植物/橙翅噪鹛.jpg', title: '橙翅噪鹛', exif: '' },
+      { url: '动植物/赤麻鸭.jpg', title: '赤麻鸭', exif: '' },
+      { url: '动植物/对视.JPG', title: '对视', exif: '' },
+      { url: '动植物/份量.JPG', title: '份量', exif: '' },
+      { url: '动植物/红嘴鸥.JPG', title: '红嘴鸥', exif: '' },
+      { url: '动植物/蝴蝶.JPG', title: '蝴蝶', exif: '' },
+      { url: '动植物/巨嘴鸟.jpg', title: '巨嘴鸟', exif: '' },
+      { url: '动植物/困.JPG', title: '困', exif: '' },
+      { url: '动植物/链住.JPG', title: '链住', exif: '' },
+      { url: '动植物/凌乱.JPG', title: '凌乱', exif: '' },
+      { url: '动植物/骆驼.JPG', title: '骆驼', exif: '' },
+      { url: '动植物/梅花鹿.JPG', title: '梅花鹿', exif: '' },
+      { url: '动植物/凝视.jpg', title: '凝视', exif: '' },
+      { url: '动植物/蜻蜓.JPG', title: '蜻蜓', exif: '' },
+      { url: '动植物/日光下澈.jpg', title: '日光下澈', exif: '' },
+      { url: '动植物/水中赤麻鸭.JPG', title: '水中赤麻鸭', exif: '' },
+      { url: '动植物/锁链下的云豹.jpg', title: '锁链下的云豹', exif: '' },
+      { url: '动植物/桃花.jpg', title: '桃花', exif: '' },
+      { url: '动植物/午休.JPG', title: '午休', exif: '' },
+      { url: '动植物/岩羊.JPG', title: '岩羊', exif: '' },
+      { url: '动植物/一枝独秀.JPG', title: '一枝独秀', exif: '' },
+      { url: '动植物/在想什么.JPG', title: '在想什么', exif: '' }
+    ],
+    scenery: [
+      { url: '风光/白鹭横江.jpg', title: '白鹭横江', exif: '' },
+      { url: '风光/城市天际线.jpg', title: '城市天际线', exif: '' },
+      { url: '风光/垂钓岳阳楼.jpg', title: '垂钓岳阳楼', exif: '' },
+      { url: '风光/浪与树.jpg', title: '浪与树', exif: '' },
+      { url: '风光/橙色曼谷.jpg', title: '橙色曼谷', exif: '' },
+      { url: '风光/川西画卷.jpg', title: '川西画卷', exif: '' },
+      { url: '风光/大大大草地.JPG', title: '大大大草地', exif: '' },
+      { url: '风光/公园 河.jpg', title: '公园 河', exif: '' },
+      { url: '风光/公园 银川.JPG', title: '公园 银川', exif: '' },
+      { url: '风光/公园画框.JPG', title: '公园画框', exif: '' },
+      { url: '风光/孤鸿.jpg', title: '孤鸿', exif: '' },
+      { url: '风光/黄昏舞台.jpg', title: '黄昏舞台', exif: '' },
+      { url: '风光/金顶过羽.JPG', title: '金顶过羽', exif: '' },
+      { url: '风光/锦江清晨.jpg', title: '锦江清晨', exif: '' },
+      { url: '风光/经过.jpg', title: '经过', exif: '' },
+      { url: '风光/蓝.jpg', title: '蓝', exif: '' },
+      { url: '风光/浪打破边洲.jpg', title: '浪打破边洲', exif: '' },
+      { url: '风光/林中深寺.jpg', title: '林中深寺', exif: '' },
+      { url: '风光/落日飞鸟.jpg', title: '落日飞鸟', exif: '' },
+      { url: '风光/满怀绿意.jpg', title: '满怀绿意', exif: '' },
+      { url: '风光/慢门礁石.jpg', title: '慢门礁石', exif: '' },
+      { url: '风光/凝望母亲河.JPG', title: '凝望母亲河', exif: '' },
+      { url: '风光/秋日芦苇荡.jpg', title: '秋日芦苇荡', exif: '' },
+      { url: '风光/沙鸥翔集.JPG', title: '沙鸥翔集', exif: '' },
+      { url: '风光/拾贝.jpg', title: '拾贝', exif: '' },
+      { url: '风光/水库秋意.jpg', title: '水库秋意', exif: '' },
+      { url: '风光/四不等分.JPG', title: '四不等分', exif: '' },
+      { url: '风光/四姑娘山 瀑布慢门.jpg', title: '四姑娘山 瀑布慢门', exif: '' },
+      { url: '风光/铁花！.JPG', title: '铁花！', exif: '' },
+      { url: '风光/危险风景.jpg', title: '危险风景', exif: '' },
+      { url: '风光/旋转铁花.JPG', title: '旋转铁花', exif: '' },
+      { url: '风光/雅拉雪山.jpg', title: '雅拉雪山', exif: '' },
+      { url: '风光/一夜鱼龙舞.JPG', title: '一夜鱼龙舞', exif: '' },
+      { url: '风光/云梯.jpg', title: '云梯', exif: '' }
+    ],
+    human: [
+      { url: '人文&黑白/方框内.JPG', title: '方框内', exif: '' },
+      { url: '人文&黑白/残荷倒影.JPG', title: '残荷倒影', exif: '' },
+      { url: '人文&黑白/吹糖人.JPG', title: '吹糖人', exif: '' },
+      { url: '人文&黑白/拜佛.jpg', title: '拜佛', exif: '' },
+      { url: '人文&黑白/称重.JPG', title: '称重', exif: '' },
+      { url: '人文&黑白/锤捣.JPG', title: '锤捣', exif: '' },
+      { url: '人文&黑白/逗猫.JPG', title: '逗猫', exif: '' },
+      { url: '人文&黑白/对视.JPG', title: '对视', exif: '' },
+      { url: '人文&黑白/忿.JPG', title: '忿', exif: '' },
+      { url: '人文&黑白/划 走.jpg', title: '划 走', exif: '' },
+      { url: '人文&黑白/看！广州塔.jpg', title: '看！广州塔', exif: '' },
+      { url: '人文&黑白/看展.JPG', title: '看展', exif: '' },
+      { url: '人文&黑白/目光各异.JPG', title: '目光各异', exif: '' },
+      { url: '人文&黑白/苹果.JPG', title: '苹果', exif: '' },
+      { url: '人文&黑白/问道.JPG', title: '问道', exif: '' },
+      { url: '人文&黑白/我的祖父.JPG', title: '我的祖父', exif: '' },
+      { url: '人文&黑白/暂停.JPG', title: '暂停', exif: '' },
+      { url: '人文&黑白/争渡.jpg', title: '争渡', exif: '' },
+      { url: '人文&黑白/只见其鞋.jpg', title: '只见其鞋', exif: '' }
+    ],
+    still: [
+      { url: '静物&建筑/笼中鸟.JPG', title: '笼中鸟', exif: '' },
+      { url: '静物&建筑/一瓶宝矿力.JPG', title: '一瓶宝矿力', exif: '' },
+      { url: '静物&建筑/芭提雅 真理寺一角.JPG', title: '芭提雅 真理寺一角', exif: '' },
+      { url: '静物&建筑/侗族鼓楼——芷江.jpg', title: '侗族鼓楼——芷江', exif: '' },
+      { url: '静物&建筑/梵净山 蘑菇石.jpg', title: '梵净山 蘑菇石', exif: '' },
+      { url: '静物&建筑/后视镜 其二.JPG', title: '后视镜 其二', exif: '' },
+      { url: '静物&建筑/后视镜 其一.JPG', title: '后视镜 其一', exif: '' },
+      { url: '静物&建筑/咖啡店一角.JPG', title: '咖啡店一角', exif: '' },
+      { url: '静物&建筑/零陵文化 女书.JPG', title: '零陵文化 女书', exif: '' },
+      { url: '静物&建筑/绵阳圣水寺编钟.jpg', title: '绵阳圣水寺编钟', exif: '' },
+      { url: '静物&建筑/青稞饼.JPG', title: '青稞饼', exif: '' },
+      { url: '静物&建筑/邵阳 水府庙.jpg', title: '邵阳 水府庙', exif: '' },
+      { url: '静物&建筑/水纹.JPG', title: '水纹', exif: '' },
+      { url: '静物&建筑/永州 阶梯窑变民居.JPG', title: '永州 阶梯窑变民居', exif: '' },
+      { url: '静物&建筑/永州 霞客渡 浮筒.JPG', title: '永州 霞客渡 浮筒', exif: '' },
+      { url: '静物&建筑/自拍.JPG', title: '自拍', exif: '' }
+    ]
+  };
+
+  Object.keys(photoData).forEach(function(key) {
+    var coverEl = document.getElementById('cover-' + key);
+    if (coverEl && photoData[key][0]) coverEl.src = photoData[key][0].url;
+  });
+
+  // 设置 Hero 首屏：默认用风光分类的第 1 张（白鹭横江）作为代表作品
+  var heroImg = document.getElementById('hero-image');
+  if (heroImg && photoData.scenery && photoData.scenery[0]) heroImg.src = photoData.scenery[0].url;
+
+  var categoryKeys = ['all', 'flora', 'scenery', 'human', 'still'];
+  var currentPhotos = [], currentIndex = 0;
+  var gridView = document.getElementById('grid-view'), galleryView = document.getElementById('gallery-view');
+  var stageContainer = document.getElementById('stage-container'), stageTrack = document.getElementById('stage-track'), stageCaption = document.getElementById('stage-caption'), slideCounter = document.getElementById('slide-counter');
+  var navBtns = document.querySelectorAll('.nav-btn'), lightboxModal = document.getElementById('lightbox-modal');
+  var lightboxImg = document.getElementById('lightbox-img'), lightboxInfo = document.getElementById('lightbox-info');
+  var aboutModal = document.getElementById('about-modal');
+  var animating = false;
+
+  function makeImg(side) {
+    var img = document.createElement('img');
+    img.className = 'stage-photo' + (side ? ' side' : '');
+    return img;
+  }
+
+  function photoAt(i) {
+    var N = currentPhotos.length;
+    return currentPhotos[((i % N) + N) % N];
+  }
+
+  function paint() {
+    var imgs = stageTrack.querySelectorAll('img');
+    var p = photoAt(currentIndex - 1), c = photoAt(currentIndex), n = photoAt(currentIndex + 1);
+    imgs[0].src = p.url; imgs[0].onclick = function() { openLightbox(p); };
+    imgs[1].src = c.url; imgs[1].onclick = function() { openLightbox(c); };
+    imgs[2].src = n.url; imgs[2].onclick = function() { openLightbox(n); };
+    stageCaption.textContent = c.title;
+    slideCounter.textContent = (currentIndex + 1) + ' / ' + currentPhotos.length;
+    refreshEXIF(imgs[1], c);
+  }
+
+  function openCategory(catKey) {
+    currentPhotos = photoData[catKey] || [];
+    currentIndex = 0;
+    navBtns.forEach(function(btn, idx) { btn.classList.toggle('active', categoryKeys[idx] === catKey); });
+    // 预加载所有图片
+    currentPhotos.forEach(function(p) {
+      var pre = new Image();
+      pre.src = p.url;
+    });
+    stageTrack.innerHTML = '';
+    currentPhotos.forEach(function(p, i) {
+      var img = makeImg(i === 0 ? false : true);
+      img.src = p.url;
+      img.decoding = 'async';
+      img.onclick = function() { openLightbox(p); };
+      stageTrack.appendChild(img);
+    });
+    updateCaption();
+    // 精确滚到第 0 张居中
+    setTimeout(function() {
+      scrollToIndex(0, false);
+    }, 100);
+    document.body.classList.add('no-scroll');
+    gridView.classList.add('hidden');
+    setTimeout(function() {
+      galleryView.classList.add('active');
+    }, 450);
+  }
+
+  function closeGallery() {
+    galleryView.classList.remove('active');
+    document.body.classList.remove('no-scroll');
+    setTimeout(function() {
+      gridView.classList.remove('hidden');
+      navBtns.forEach(function(btn, idx) { btn.classList.toggle('active', idx === 0); });
+    }, 500);
+  }
+
+  function stepWidth() {
+    // 一张图宽 34vw + gap 24px
+    return window.innerWidth * 0.34 + 24;
+  }
+
+  function scrollToIndex(i, smooth) {
+    // 第 i 张图要居中：scrollLeft = i * step - (50vw - 17vw) = i * step - 33vw
+    var target = i * stepWidth() - window.innerWidth * 0.33;
+    stageContainer.scrollTo({ left: target, behavior: smooth === false ? 'auto' : 'smooth' });
+  }
+
+  function updateCaption() {
+    if (!currentPhotos.length) return;
+    var p = currentPhotos[currentIndex];
+    stageCaption.textContent = p.title;
+    slideCounter.textContent = (currentIndex + 1) + ' / ' + currentPhotos.length;
+    refreshEXIF(stageTrack.children[currentIndex], p);
+    Array.prototype.forEach.call(stageTrack.children, function(el, i) {
+      el.classList.toggle('side', i !== currentIndex);
+    });
+  }
+
+  function nextSlide() {
+    if (!currentPhotos.length) return;
+    if (currentIndex >= currentPhotos.length - 1) {
+      // 循环回开头：瞬间跳回
+      currentIndex = 0;
+      scrollToIndex(0, false);
+    } else {
+      currentIndex++;
+      scrollToIndex(currentIndex, true);
+    }
+    updateCaption();
+  }
+
+  function prevSlide() {
+    if (!currentPhotos.length) return;
+    if (currentIndex <= 0) {
+      // 循环到最后一张
+      currentIndex = currentPhotos.length - 1;
+      scrollToIndex(currentIndex, false);
+    } else {
+      currentIndex--;
+      scrollToIndex(currentIndex, true);
+    }
+    updateCaption();
+  }
+  function goToSlide(i) { currentIndex = i; updateCaption(); }
+  function openLightbox(photo) { lightboxImg.src = photo.url; lightboxInfo.textContent = photo.title + '  |  ' + photo.exif + '（点击任意处退出放大）'; lightboxModal.classList.add('active'); }
+  function closeLightbox() { lightboxModal.classList.remove('active'); }
+  function openAbout() { aboutModal.classList.add('active'); }
+  function closeAbout() { aboutModal.classList.remove('active'); }
+  function copyText(el, text) {
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function() { var o = el.textContent; el.textContent = '已复制 ✓'; setTimeout(function() { el.textContent = o; }, 1500); });
+  }
+
+  var touchStartX = 0;
+  galleryView.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  galleryView.addEventListener('touchend', function(e) {
+    var d = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(d) >= 40) d < 0 ? nextSlide() : prevSlide();
+  }, { passive: true });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      if (lightboxModal.classList.contains('active')) return closeLightbox();
+      if (aboutModal.classList.contains('active')) return closeAbout();
+      if (galleryView.classList.contains('active')) return closeGallery();
+    }
+    if (!galleryView.classList.contains('active') || lightboxModal.classList.contains('active')) return;
+    if (e.key === 'ArrowRight') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+  });
+
+  // ===== 轻量 EXIF 解析器（按需读取当前照片的元数据） =====
+  var exifCache = {}; // url -> formatted exif string（避免重复读取）
+
+  function readEXIF(url, callback) {
+    if (exifCache[url] !== undefined) return callback(exifCache[url]);
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.responseType = 'arraybuffer';
+    xhr.onload = function() {
+      try {
+        var view = new DataView(xhr.response);
+        if (view.getUint16(0) !== 0xFFD8) return callback(exifCache[url] = null);
+        var offset = 2;
+        var tags = null;
+        while (offset < view.byteLength - 4) {
+          var marker = view.getUint16(offset);
+          if (marker === 0xFFE1 && view.getUint32(offset + 4) === 0x45786966) {
+            tags = parseTIFF(view, offset + 10);
+            break;
+          }
+          offset += 2 + view.getUint16(offset + 2);
+        }
+        var formatted = tags ? formatEXIF(tags) : null;
+        callback(exifCache[url] = formatted);
+      } catch(e) { callback(exifCache[url] = null); }
+    };
+    xhr.onerror = function() { callback(exifCache[url] = null); };
+    xhr.send();
+  }
+
+  function parseTIFF(view, tiffOffset) {
+    var le = view.getUint16(tiffOffset) === 0x4949;
+    var ifdOffset = tiffOffset + view.getUint32(tiffOffset + 4, le);
+    var entries = view.getUint16(ifdOffset, le);
+    var exifIFDP = 0, gpsIFDP = 0;
+    for (var i = 0; i < entries; i++) {
+      var eo = ifdOffset + 2 + i * 12;
+      var tag = view.getUint16(eo, le);
+      if (tag === 0x8769) exifIFDP = tiffOffset + view.getUint32(eo + 8, le);
+      if (tag === 0x8825) gpsIFDP = tiffOffset + view.getUint32(eo + 8, le);
+    }
+    var tags = {};
+    if (exifIFDP) {
+      var eEntries = view.getUint16(exifIFDP, le);
+      for (var i = 0; i < eEntries; i++) {
+        var eo2 = exifIFDP + 2 + i * 12;
+        var tag2 = view.getUint16(eo2, le);
+        var count = view.getUint32(eo2 + 4, le);
+        var valOff = eo2 + 8;
+        if (tag2 === 0x829A) tags.shutter = rational(view, valOff, le);
+        if (tag2 === 0x829D) tags.aperture = rational(view, valOff, le);
+        if (tag2 === 0x8827) tags.iso = view.getUint16(valOff, le);
+        if (tag2 === 0x920A) tags.focal = rational(view, valOff, le);
+      }
+    }
+    if (gpsIFDP) {
+      var gEntries = view.getUint16(gpsIFDP, le);
+      var lat = null, lon = null, latRef = 'N', lonRef = 'E';
+      for (var i = 0; i < gEntries; i++) {
+        var eo3 = gpsIFDP + 2 + i * 12;
+        var tag3 = view.getUint16(eo3, le);
+        var c3 = view.getUint32(eo3 + 4, le);
+        var vo3 = eo3 + 8;
+        if (tag3 === 0x0002) lat = gpsCoord(view, vo3, le);
+        if (tag3 === 0x0004) lon = gpsCoord(view, vo3, le);
+        if (tag3 === 0x0001) latRef = ascii(view, vo3, c3);
+        if (tag3 === 0x0003) lonRef = ascii(view, vo3, c3);
+      }
+      if (lat !== null && lon !== null) {
+        tags.gps = (latRef === 'S' ? '-' : '') + lat.toFixed(4) + '°, ' + (lonRef === 'W' ? '-' : '') + lon.toFixed(4) + '°';
+      }
+    }
+    return tags;
+  }
+
+  function rational(view, off, le) {
+    var n = view.getUint32(off, le), d = view.getUint32(off + 4, le);
+    return d > 0 ? n / d : 0;
+  }
+
+  function gpsCoord(view, off, le) {
+    var d = rational(view, off, le);
+    var m = rational(view, off + 8, le);
+    var s = rational(view, off + 16, le);
+    return d + m / 60 + s / 3600;
+  }
+
+  function ascii(view, off, len) {
+    var s = '';
+    for (var i = 0; i < len; i++) { var c = view.getUint8(off + i); if (c !== 0) s += String.fromCharCode(c); }
+    return s;
+  }
+
+  function formatEXIF(tags) {
+    var parts = [];
+    if (tags.aperture) parts.push('f/' + tags.aperture.toFixed(1));
+    if (tags.shutter) {
+      if (tags.shutter < 1) parts.push('1/' + Math.round(1 / tags.shutter) + 's');
+      else parts.push(tags.shutter.toFixed(1) + 's');
+    }
+    if (tags.iso) parts.push('ISO ' + tags.iso);
+    if (tags.focal) parts.push(Math.round(tags.focal) + 'mm');
+    if (tags.gps) parts.push(tags.gps);
+    return parts.length ? parts.join('  ·  ') : null;
+  }
+
+  // 当照片显示时，异步读取 EXIF 并更新 caption
+  function refreshEXIF(imgEl, photo) {
+    readEXIF(photo.url, function(exifStr) {
+      if (exifStr) stageCaption.textContent = photo.title + '  ·  ' + exifStr;
+    });
+  }
+</script>
+</body>
+</html>
