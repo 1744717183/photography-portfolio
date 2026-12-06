@@ -66,10 +66,11 @@
   .card-subtitle { font-size: 12px; color: rgba(255,255,255,0.5); letter-spacing: 3px; text-transform: uppercase; }
   #gallery-view { position: fixed; inset: 0; background-color: var(--bg-color); z-index: 50; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.45s ease; touch-action: pan-y; }
   #gallery-view.active { opacity: 1; pointer-events: auto; }
-  .stage-container { width: 100%; height: 78vh; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .stage-container { width: 100%; height: 78vh; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x mandatory; }
   .stage-container::-webkit-scrollbar { display: none; }
   .stage-track { display: flex; align-items: center; gap: 24px; flex: none; padding: 0 calc(50vw - 17vw); }
-  .stage-photo { width: 34vw; height: 66vh; object-fit: contain; border-radius: 3px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); cursor: pointer; flex: none; transition: opacity 0.5s ease; }
+  .stage-slot { width: 34vw; height: 66vh; display: flex; align-items: center; justify-content: center; flex: none; scroll-snap-align: center; }
+  .stage-photo { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 3px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); cursor: pointer; transition: opacity 0.5s ease; }
   .stage-photo.side { opacity: 0.3; }
   .stage-photo.side:hover { opacity: 0.55; }
   .stage-caption { margin-top: 18px; text-align: center; font-size: 14px; color: var(--text-muted); letter-spacing: 1.5px; min-height: 22px; }
@@ -190,33 +191,33 @@
   // 优先顺序按用户指定：向阳/银杏/振翅、白鹭横江/城市天际线/垂钓岳阳楼/浪与树、梨子/方框内/残荷倒影/吹糖人、笼中鸟/问道/一瓶宝矿力
   var photoData = {
     flora: [
-      { url: '动植物/向阳.jpg', title: '向阳', exif: '' },
-      { url: '动植物/银杏.JPG', title: '银杏', exif: '' },
+      { url: '动植物/凝视.jpg', title: '凝视', exif: '' },
+      { url: '动植物/午休.JPG', title: '午休', exif: '' },
+      { url: '动植物/困.JPG', title: '困', exif: '' },
+      { url: '动植物/对视.JPG', title: '对视', exif: '' },
+      { url: '动植物/份量.JPG', title: '份量', exif: '' },
+      { url: '动植物/链住.JPG', title: '链住', exif: '' },
+      { url: '动植物/凌乱.JPG', title: '凌乱', exif: '' },
+      { url: '动植物/在想什么.JPG', title: '在想什么', exif: '' },
       { url: '动植物/振翅.JPG', title: '振翅', exif: '' },
       { url: '动植物/POSE.jpg', title: 'POSE', exif: '' },
       { url: '动植物/斑鸠.JPG', title: '斑鸠', exif: '' },
       { url: '动植物/橙翅噪鹛.jpg', title: '橙翅噪鹛', exif: '' },
       { url: '动植物/赤麻鸭.jpg', title: '赤麻鸭', exif: '' },
-      { url: '动植物/对视.JPG', title: '对视', exif: '' },
-      { url: '动植物/份量.JPG', title: '份量', exif: '' },
       { url: '动植物/红嘴鸥.JPG', title: '红嘴鸥', exif: '' },
       { url: '动植物/蝴蝶.JPG', title: '蝴蝶', exif: '' },
       { url: '动植物/巨嘴鸟.jpg', title: '巨嘴鸟', exif: '' },
-      { url: '动植物/困.JPG', title: '困', exif: '' },
-      { url: '动植物/链住.JPG', title: '链住', exif: '' },
-      { url: '动植物/凌乱.JPG', title: '凌乱', exif: '' },
       { url: '动植物/骆驼.JPG', title: '骆驼', exif: '' },
       { url: '动植物/梅花鹿.JPG', title: '梅花鹿', exif: '' },
-      { url: '动植物/凝视.jpg', title: '凝视', exif: '' },
       { url: '动植物/蜻蜓.JPG', title: '蜻蜓', exif: '' },
-      { url: '动植物/日光下澈.jpg', title: '日光下澈', exif: '' },
       { url: '动植物/水中赤麻鸭.JPG', title: '水中赤麻鸭', exif: '' },
       { url: '动植物/锁链下的云豹.jpg', title: '锁链下的云豹', exif: '' },
-      { url: '动植物/桃花.jpg', title: '桃花', exif: '' },
-      { url: '动植物/午休.JPG', title: '午休', exif: '' },
       { url: '动植物/岩羊.JPG', title: '岩羊', exif: '' },
+      { url: '动植物/向阳.jpg', title: '向阳', exif: '' },
+      { url: '动植物/银杏.JPG', title: '银杏', exif: '' },
+      { url: '动植物/桃花.jpg', title: '桃花', exif: '' },
       { url: '动植物/一枝独秀.JPG', title: '一枝独秀', exif: '' },
-      { url: '动植物/在想什么.JPG', title: '在想什么', exif: '' }
+      { url: '动植物/日光下澈.jpg', title: '日光下澈', exif: '' }
     ],
     scenery: [
       { url: '风光/白鹭横江.jpg', title: '白鹭横江', exif: '' },
@@ -255,40 +256,40 @@
       { url: '风光/云梯.jpg', title: '云梯', exif: '' }
     ],
     human: [
-      { url: '人文&黑白/方框内.JPG', title: '方框内', exif: '' },
       { url: '人文&黑白/残荷倒影.JPG', title: '残荷倒影', exif: '' },
-      { url: '人文&黑白/吹糖人.JPG', title: '吹糖人', exif: '' },
-      { url: '人文&黑白/拜佛.jpg', title: '拜佛', exif: '' },
       { url: '人文&黑白/称重.JPG', title: '称重', exif: '' },
       { url: '人文&黑白/锤捣.JPG', title: '锤捣', exif: '' },
       { url: '人文&黑白/逗猫.JPG', title: '逗猫', exif: '' },
       { url: '人文&黑白/对视.JPG', title: '对视', exif: '' },
       { url: '人文&黑白/忿.JPG', title: '忿', exif: '' },
       { url: '人文&黑白/划 走.jpg', title: '划 走', exif: '' },
-      { url: '人文&黑白/看！广州塔.jpg', title: '看！广州塔', exif: '' },
-      { url: '人文&黑白/看展.JPG', title: '看展', exif: '' },
       { url: '人文&黑白/目光各异.JPG', title: '目光各异', exif: '' },
       { url: '人文&黑白/苹果.JPG', title: '苹果', exif: '' },
-      { url: '人文&黑白/问道.JPG', title: '问道', exif: '' },
       { url: '人文&黑白/我的祖父.JPG', title: '我的祖父', exif: '' },
-      { url: '人文&黑白/暂停.JPG', title: '暂停', exif: '' },
+      { url: '人文&黑白/只见其鞋.jpg', title: '只见其鞋', exif: '' },
       { url: '人文&黑白/争渡.jpg', title: '争渡', exif: '' },
-      { url: '人文&黑白/只见其鞋.jpg', title: '只见其鞋', exif: '' }
+      { url: '人文&黑白/拜佛.jpg', title: '拜佛', exif: '' },
+      { url: '人文&黑白/看展.JPG', title: '看展', exif: '' },
+      { url: '人文&黑白/看！广州塔.jpg', title: '看！广州塔', exif: '' },
+      { url: '人文&黑白/吹糖人.JPG', title: '吹糖人', exif: '' },
+      { url: '人文&黑白/方框内.JPG', title: '方框内', exif: '' },
+      { url: '人文&黑白/问道.JPG', title: '问道', exif: '' },
+      { url: '人文&黑白/暂停.JPG', title: '暂停', exif: '' }
     ],
     still: [
       { url: '静物&建筑/笼中鸟.JPG', title: '笼中鸟', exif: '' },
       { url: '静物&建筑/一瓶宝矿力.JPG', title: '一瓶宝矿力', exif: '' },
-      { url: '静物&建筑/芭提雅 真理寺一角.JPG', title: '芭提雅 真理寺一角', exif: '' },
-      { url: '静物&建筑/侗族鼓楼——芷江.jpg', title: '侗族鼓楼——芷江', exif: '' },
-      { url: '静物&建筑/梵净山 蘑菇石.jpg', title: '梵净山 蘑菇石', exif: '' },
       { url: '静物&建筑/后视镜 其二.JPG', title: '后视镜 其二', exif: '' },
       { url: '静物&建筑/后视镜 其一.JPG', title: '后视镜 其一', exif: '' },
       { url: '静物&建筑/咖啡店一角.JPG', title: '咖啡店一角', exif: '' },
+      { url: '静物&建筑/青稞饼.JPG', title: '青稞饼', exif: '' },
+      { url: '静物&建筑/水纹.JPG', title: '水纹', exif: '' },
+      { url: '静物&建筑/芭提雅 真理寺一角.JPG', title: '芭提雅 真理寺一角', exif: '' },
+      { url: '静物&建筑/侗族鼓楼——芷江.jpg', title: '侗族鼓楼——芷江', exif: '' },
+      { url: '静物&建筑/梵净山 蘑菇石.jpg', title: '梵净山 蘑菇石', exif: '' },
       { url: '静物&建筑/零陵文化 女书.JPG', title: '零陵文化 女书', exif: '' },
       { url: '静物&建筑/绵阳圣水寺编钟.jpg', title: '绵阳圣水寺编钟', exif: '' },
-      { url: '静物&建筑/青稞饼.JPG', title: '青稞饼', exif: '' },
       { url: '静物&建筑/邵阳 水府庙.jpg', title: '邵阳 水府庙', exif: '' },
-      { url: '静物&建筑/水纹.JPG', title: '水纹', exif: '' },
       { url: '静物&建筑/永州 阶梯窑变民居.JPG', title: '永州 阶梯窑变民居', exif: '' },
       { url: '静物&建筑/永州 霞客渡 浮筒.JPG', title: '永州 霞客渡 浮筒', exif: '' },
       { url: '静物&建筑/自拍.JPG', title: '自拍', exif: '' }
@@ -346,14 +347,17 @@
     });
     stageTrack.innerHTML = '';
     currentPhotos.forEach(function(p, i) {
+      var slot = document.createElement('div');
+      slot.className = 'stage-slot';
       var img = makeImg(i === 0 ? false : true);
       img.src = p.url;
       img.decoding = 'async';
       img.onclick = function() { openLightbox(p); };
-      stageTrack.appendChild(img);
+      slot.appendChild(img);
+      stageTrack.appendChild(slot);
     });
     updateCaption();
-    // 精确滚到第 0 张居中
+    // 精确滚到第 0 个槽位居中
     setTimeout(function() {
       scrollToIndex(0, false);
     }, 100);
@@ -379,8 +383,12 @@
   }
 
   function scrollToIndex(i, smooth) {
-    // 第 i 张图要居中：scrollLeft = i * step - (50vw - 17vw) = i * step - 33vw
-    var target = i * stepWidth() - window.innerWidth * 0.33;
+    // 用实际槽位的位置精确计算
+    var slots = stageTrack.querySelectorAll('.stage-slot');
+    if (!slots.length) return;
+    var slot = slots[i];
+    // scrollLeft = 槽位左边缘 - (容器半宽 - 槽位半宽)
+    var target = slot.offsetLeft - (stageContainer.clientWidth / 2 - slot.offsetWidth / 2);
     stageContainer.scrollTo({ left: target, behavior: smooth === false ? 'auto' : 'smooth' });
   }
 
@@ -389,9 +397,10 @@
     var p = currentPhotos[currentIndex];
     stageCaption.textContent = p.title;
     slideCounter.textContent = (currentIndex + 1) + ' / ' + currentPhotos.length;
-    refreshEXIF(stageTrack.children[currentIndex], p);
-    Array.prototype.forEach.call(stageTrack.children, function(el, i) {
-      el.classList.toggle('side', i !== currentIndex);
+    var slots = stageTrack.querySelectorAll('.stage-slot');
+    if (slots[currentIndex]) refreshEXIF(slots[currentIndex].querySelector('img'), p);
+    Array.prototype.forEach.call(slots, function(slot, i) {
+      slot.querySelector('img').classList.toggle('side', i !== currentIndex);
     });
   }
 
