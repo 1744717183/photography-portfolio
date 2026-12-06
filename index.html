@@ -358,22 +358,17 @@
     currentPhotos = photoData[catKey] || [];
     currentIndex = 0;
     navBtns.forEach(function(btn, idx) { btn.classList.toggle('active', categoryKeys[idx] === catKey); });
-    // 预加载所有图片
-    currentPhotos.forEach(function(p) {
-      var pre = new Image();
-      pre.src = p.url;
-    });
+    // 只创建 3 个 slot（前一张、当前、后一张），不预加载全部
     stageTrack.innerHTML = '';
-    currentPhotos.forEach(function(p, i) {
+    for (var s = 0; s < 3; s++) {
       var slot = document.createElement('div');
       slot.className = 'stage-slot';
-      var img = makeImg(i === 0 ? false : true);
-      img.src = p.url;
+      var img = makeImg(s === 0 ? false : true);
       img.decoding = 'async';
-      img.onclick = function() { openLightbox(p); };
       slot.appendChild(img);
       stageTrack.appendChild(slot);
-    });
+    }
+    paint();
     updateCaption();
     // 精确滚到第 0 个槽位居中
     setTimeout(function() {
@@ -401,13 +396,8 @@
   }
 
   function scrollToIndex(i, smooth) {
-    // 用实际槽位的位置精确计算
-    var slots = stageTrack.querySelectorAll('.stage-slot');
-    if (!slots.length) return;
-    var slot = slots[i];
-    // scrollLeft = 槽位左边缘 - (容器半宽 - 槽位半宽)
-    var target = slot.offsetLeft - (stageContainer.clientWidth / 2 - slot.offsetWidth / 2);
-    stageContainer.scrollTo({ left: target, behavior: smooth === false ? 'auto' : 'smooth' });
+    // 3-slot 模式不需要滚动，slot 2 永远在中间
+    stageContainer.scrollTo({ left: 0, behavior: 'auto' });
   }
 
   function updateCaption() {
@@ -415,11 +405,12 @@
     var p = currentPhotos[currentIndex];
     stageCaption.textContent = p.title;
     slideCounter.textContent = (currentIndex + 1) + ' / ' + currentPhotos.length;
-    var slots = stageTrack.querySelectorAll('.stage-slot');
-    if (slots[currentIndex]) refreshEXIF(slots[currentIndex].querySelector('img'), p);
-    Array.prototype.forEach.call(slots, function(slot, i) {
-      slot.querySelector('img').classList.toggle('side', i !== currentIndex);
-    });
+    var imgs = stageTrack.querySelectorAll('img');
+    refreshEXIF(imgs[1], p);
+    // 中间清晰，左右模糊
+    imgs[0].classList.add('side');
+    imgs[1].classList.remove('side');
+    imgs[2].classList.add('side');
   }
 
   function nextSlide() {
